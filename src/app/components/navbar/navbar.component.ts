@@ -1,11 +1,52 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, OnInit, DoCheck } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { NgIf } from '@angular/common';
+import { LocalStorageService } from '../../services/local-storage.service';
+import { CarritoService } from '../../services/carrito.service';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterLink],
   templateUrl: './navbar.html',
-  styleUrl: './navbar.scss'
+  styleUrls: ['./navbar.scss'],
+  imports: [RouterLink, RouterLinkActive, NgIf],
 })
-export class NavbarComponent {}
+
+
+export class NavbarComponent implements OnInit, DoCheck {
+
+  cantidadCarrito = 0;
+  usuarioLogeado: any = null;
+
+  constructor(private ls: LocalStorageService, private carrito: CarritoService) {}
+
+  ngOnInit(): void {
+    if (typeof window === 'undefined') return;
+    this.usuarioLogeado = this.ls.get('usuarioLogeado');
+  }
+
+  // 🔥 Se ejecuta cada vez que Angular detecta cambios
+  ngDoCheck(): void {
+     this.cantidadCarrito = this.carrito.obtenerCantidad();
+    if (typeof window === 'undefined') return;
+
+    const user = this.ls.get('usuarioLogeado');
+
+    // Evita refrescos infinitos
+    if (JSON.stringify(user) !== JSON.stringify(this.usuarioLogeado)) {
+      this.usuarioLogeado = user;
+    }
+  }
+
+  esAdmin(): boolean {
+    return this.usuarioLogeado?.role === 'admin';
+  }
+
+  logout() {
+    if (typeof window === 'undefined') return;
+
+    this.ls.clear('usuarioLogeado');
+    this.usuarioLogeado = null;
+    window.location.href = '/login';
+  }
+}

@@ -1,6 +1,10 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgFor, NgIf } from '@angular/common';
+import { CarritoService } from '../../services/carrito.service';
+import Swal from 'sweetalert2';
+
+
 
 interface Producto {
   id: number;
@@ -15,8 +19,11 @@ interface Producto {
   standalone: true,
   imports: [NgFor, NgIf],
   templateUrl: './categorias.component.html',
-  styleUrl: './categorias.component.scss'
+  styleUrls: ['./categorias.component.scss']  
 })
+
+
+
 export class CategoriasComponent {
 
   slug = '';
@@ -35,7 +42,20 @@ export class CategoriasComponent {
     { id: 9, nombre: 'Dobble', precio: 11990, categoria: 'cartas', imagen: 'assets/img/dobble.webp' }
   ];
 
-  constructor(private route: ActivatedRoute) {}
+
+  constructor(private route: ActivatedRoute, private carrito: CarritoService) {}
+
+  agregarAlCarrito(producto: any) {
+  this.carrito.agregarProducto(producto);
+
+  Swal.fire({
+    title: 'Producto agregado',
+    text: `${producto.nombre} se añadió al carrito.`,
+    icon: 'success',
+    timer: 1200,
+    showConfirmButton: false
+  });
+}
 
   ngOnInit() {
   this.route.paramMap.subscribe(params => {

@@ -1,0 +1,65 @@
+<div class="container py-4">
+
+  <h1 class="admin-title">Panel de Administración</h1>
+
+  <!-- TARJETAS DE RESUMEN -->
+  <div class="row row-cols-1 row-cols-md-3 g-3 mt-3">
+    
+    <div class="col">
+      <div class="admin-card">
+        <h3>Total Usuarios</h3>
+        <p>{{ usuarios.length }}</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="admin-card">
+        <h3>Administrador</h3>
+        <p>1 Usuario Admin</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="admin-card">
+        <h3>Perfil</h3>
+        <a routerLink="/perfil" class="btn-admin">Ver Perfil</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LISTA DE USUARIOS -->
+  <h2 class="mt-4">Usuarios Registrados</h2>
+
+  <div class="table-responsive mt-3">
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Teléfono</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let u of usuarios">
+          <td>{{ u.nombre }} {{ u.apellido }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.telefono }}</td>
+          <td>
+            <button class="btn btn-danger btn-sm" (click)="eliminarUsuario(u.email)">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="usuarios.length === 0">
+          <td colspan="4" class="text-center">No hay usuarios registrados.</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+</div>

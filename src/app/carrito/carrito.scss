@@ -1,0 +1,121 @@
+.carrito-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 20px;
+  background: #faf3e3;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+h1 {
+  text-align: center;
+  color: #b82c2c;
+  font-weight: 700;
+}
+
+.carrito-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border: 2px solid #d4a748;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.carrito-img img {
+  width: 90px;
+  height: 90px;
+  border-radius: 8px;
+  border: 2px solid #b82c2c;
+}
+
+.carrito-info {
+  flex: 1;
+  padding-left: 15px;
+}
+
+.carrito-info h3 {
+  color: #3d0b0b;
+  font-weight: 700;
+}
+
+.precio {
+  color: #b82c2c;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.cantidad {
+  color: #444;
+  font-size: 0.9rem;
+}
+
+.btn-delete {
+  background: #b82c2c;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.btn-delete:hover {
+  background: #7a0505;
+}
+
+.carrito-summary {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.carrito-summary .btn-clear,
+.carrito-summary .btn-pagar {
+  width: 48%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 1rem;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.btn-clear {
+  background: #b82c2c;
+  color: #fff;
+}
+
+.btn-clear:hover {
+  background: #7a0505;
+}
+
+.btn-pagar {
+  background: #d4a748;
+  color: #3d0b0b;
+  font-weight: 700;
+}
+
+.btn-pagar:hover {
+  background: #f7d66d;
+}
+
+.carrito-vacio {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.btn-volver {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #b82c2c;
+  color: #fff;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.btn-volver:hover {
+  background: #7a0505;
+}

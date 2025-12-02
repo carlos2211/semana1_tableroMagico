@@ -1,0 +1,186 @@
+.tm-form {
+  padding-top: 40px; /* separa del navbar */
+}
+
+.tm-form-wrapper {
+  max-width: 450px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.tm-form-wrapper h1 {
+  text-align: center;
+  color: #3d0b0b;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.tm-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.tm-field label {
+  font-weight: 600;
+  color: #3d0b0b;
+  margin-bottom: 6px;
+}
+
+.tm-field input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #fff;
+  transition: all .2s ease;
+}
+
+.tm-field input:focus {
+  border-color: #b82c2c;
+  box-shadow: 0 0 4px rgba(184,44,44,.4);
+  outline: none;
+}
+
+.tm-btn {
+  width: 100%;
+  background: #b82c2c;
+  color: white;
+  padding: 12px 0;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background .2s ease;
+}
+
+.tm-btn:hover {
+  background: #8e1f1f;
+}
+
+@media (max-width: 480px) {
+  .tm-form-wrapper {
+    padding: 0 14px;
+  }
+
+  .tm-form-wrapper h1 {
+    font-size: 1.6rem;
+  }
+}
+
+.error small {
+  color: #b82c2c;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.tm-field input.ng-invalid.ng-touched {
+  border-color: #b82c2c;
+  background-color: #ffe6e6;
+}
+
+/* Campo en estado de error */
+.tm-field.tm-error input {
+  border-color: #b82c2c !important;
+  background: #ffe6e6 !important;
+}
+
+.tm-field.tm-error label {
+  color: #b82c2c;
+}
+
+/* Campo en estado correcto (password coinciden) */
+.tm-field.tm-match input {
+  border-color: #28a745; /* verde elegante */
+  background: #e8ffe8;
+}
+
+.tm-field.tm-match label {
+  color: #28a745;
+}
+
+/* Mensaje de error */
+.error small {
+  color: #b82c2c;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+/* Botón deshabilitado */
+.tm-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #777 !important;
+}
+
+/* ------------------------------
+   LINKS DE ACCIÓN BAJO EL FORM
+-------------------------------- */
+
+.tm-link-container {
+  margin-top: 20px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tm-link {
+  color: var(--rojo-magico);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all .2s ease;
+}
+
+.tm-link:hover {
+  color: #7a0f0f;
+  text-decoration: underline;
+}
+
+.tm-separator {
+  color: #555;
+  font-weight: bold;
+}
+
+.tm-swal-popup {
+  border-radius: 16px !important;
+  font-family: var(--fuente-principal) !important;
+}
+
+.tm-field input.ng-invalid.ng-touched {
+  border-color: #b82c2c;
+  background-color: #ffe6e6;
+}
+
+.tm-swal-popup {
+  border-radius: 14px !important;
+  font-family: var(--fuente-principal) !important;
+}
+
+/* Contenedor para input con icono */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 40px !important;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  cursor: pointer;
+  font-size: 18px;
+  color: #555;
+  transition: 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: var(--rojo-magico);
+}

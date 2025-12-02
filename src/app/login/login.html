@@ -1,0 +1,38 @@
+<div class="tm-form">
+  <div class="tm-form-wrapper">
+    <h1>Iniciar Sesión</h1>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <!-- EMAIL -->
+      <div class="tm-field">
+        <label>Email</label>
+        <input type="email" formControlName="email" />
+
+        <div class="error" *ngIf="email?.touched && email?.invalid">
+          <small *ngIf="email?.errors?.['required']">El email es obligatorio.</small>
+          <small *ngIf="email?.errors?.['email']">El formato no es válido.</small>
+        </div>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="tm-field">
+        <label>Contraseña</label>
+        <div class="password-wrapper">
+          <input [type]="mostrarLoginPass ? 'text' : 'password'" formControlName="password" />
+          <span class="password-toggle" (click)="mostrarLoginPass = !mostrarLoginPass">
+            {{ mostrarLoginPass ? '🙈' : '👁' }}
+          </span>
+        </div>
+      </div>
+
+      <button type="submit" class="tm-btn">Ingresar</button>
+    </form>
+
+    <!-- LINKS BAJO EL FORM -->
+    <div class="tm-link-container">
+      <a routerLink="/recuperar-contrasenia" class="tm-link">¿Olvidaste tu contraseña?</a>
+      <span class="tm-separator">|</span>
+      <a routerLink="/registro" class="tm-link">¿No tienes una cuenta? Regístrate</a>
+    </div>
+  </div>
+</div>

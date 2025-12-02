@@ -1,0 +1,46 @@
+.perfil-container {
+  max-width: 480px;
+  margin: 30px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.perfil-card {
+  padding: 20px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  background: #ffffff;
+  margin-bottom: 20px;
+
+  h2 {
+    margin-bottom: 10px;
+    color: #333;
+  }
+
+  p {
+    margin: 8px 0;
+    font-size: 16px;
+  }
+}
+
+.perfil-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.btn-edit {
+  background: #4a90e2;
+  padding: 10px 20px;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.btn-logout {
+  background: #c0392b;
+  padding: 10px 20px;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+}

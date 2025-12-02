@@ -1,0 +1,29 @@
+<div class="carrito-container" *ngIf="items.length > 0">
+  <h1>🛒 Mi Carrito</h1>
+
+  <div class="carrito-item" *ngFor="let item of items">
+    <div class="carrito-img">
+      <img [src]="item.imagen || 'assets/img/default.png'" [alt]="item.nombre" />
+    </div>
+
+    <div class="carrito-info">
+      <h3>{{ item.nombre || item.titulo }}</h3>
+      <p class="precio">${{ item.precio || item.valor }}</p>
+      <p class="cantidad">Cantidad: {{ item.cantidad }}</p>
+    </div>
+
+    <button class="btn-delete" (click)="eliminar(item.id)">✖</button>
+  </div>
+
+  <div class="carrito-summary">
+    <h2>Total: ${{ total }}</h2>
+
+    <button class="btn-clear" (click)="vaciar()">Vaciar Carrito</button>
+    <button class="btn-pagar">Proceder al pago</button>
+  </div>
+</div>
+
+<div class="carrito-vacio" *ngIf="items.length === 0">
+  <h2>Tu carrito está vacío 😢</h2>
+  <a routerLink="/" class="btn-volver">Volver a comprar</a>
+</div>

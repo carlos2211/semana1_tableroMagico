@@ -1,0 +1,22 @@
+<div class="perfil-container" *ngIf="usuario">
+  <h1>Mi Perfil</h1>
+
+  <div class="perfil-card">
+    <h2>{{ usuario.nombre }} {{ usuario.apellido }}</h2>
+    <p><strong>Email:</strong> {{ usuario.email }}</p>
+    <p><strong>Teléfono:</strong> {{ usuario.telefono }}</p>
+    <p><strong>Rol:</strong> {{ usuario.role }}</p>
+  </div>
+
+  <div class="perfil-actions">
+    <a class="btn-edit" routerLink="/recuperar-contrasenia">Cambiar Contraseña</a>
+
+    <a class="btn-logout" (click)="cerrarSesion()">Cerrar Sesión</a>
+
+  </div>
+</div>
+
+<div *ngIf="!usuario" class="perfil-container">
+  <h2>No hay sesión iniciada.</h2>
+  <a routerLink="/login" class="btn-edit">Iniciar Sesión</a>
+</div>

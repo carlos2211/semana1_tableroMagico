@@ -1,12 +1,29 @@
 import { Routes } from '@angular/router';
+
 import { HomeComponent } from './pages/home/home.component';
 import { CategoriasComponent } from './pages/categorias/categorias.component';
-import { LoginComponent } from './pages/login/login';
-import { RegistroComponent } from './pages/registro/registro';
+import { LoginComponent } from './login/login';
+import { RecuperarContraseniaComponent } from './recuperar-contrasenia/recuperar-contrasenia';
+import { RegistroUsuarioComponent } from './registro-usuario/registro-usuario';
+import { AdminDashboardComponent } from './admin/admin-dashboard/admin-dashboard';
+import { roleGuard } from './guards/role.guard';
+import { PerfilUsuarioComponent } from './perfil-usuario/perfil-usuario';
+import { CarritoComponent } from './carrito/carrito';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'categorias/:slug', component: CategoriasComponent },
   { path: 'login', component: LoginComponent },
-  { path: 'registro', component: RegistroComponent }
+  { path: 'recuperar-contrasenia', component: RecuperarContraseniaComponent },
+  { path: 'registro', component: RegistroUsuarioComponent },
+  { path: 'perfil', component: PerfilUsuarioComponent }, 
+  { path: 'carrito', component: CarritoComponent },
+
+
+  {
+    path: 'admin',
+    component: AdminDashboardComponent,
+    canActivate: [roleGuard],
+    data: { role: 'admin' },
+  },
 ];

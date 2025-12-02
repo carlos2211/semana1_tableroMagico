@@ -1,0 +1,98 @@
+<div class="tm-form">
+  <div class="tm-form-wrapper">
+    <h1>Crear Cuenta</h1>
+
+    <form [formGroup]="registroForm" (ngSubmit)="onSubmit()">
+      <!-- NOMBRE -->
+      <div class="tm-field">
+        <label>Nombre</label>
+        <input type="text" formControlName="nombre" />
+
+        <div class="error" *ngIf="nombre?.touched && nombre?.invalid">
+          <small *ngIf="nombre?.errors?.['required']">Este campo es obligatorio.</small>
+          <small *ngIf="nombre?.errors?.['minlength']">Debe tener al menos 3 caracteres.</small>
+        </div>
+      </div>
+
+      <!-- APELLIDO -->
+      <div class="tm-field">
+        <label>Apellido</label>
+        <input type="text" formControlName="apellido" />
+
+        <div class="error" *ngIf="apellido?.touched && apellido?.invalid">
+          <small *ngIf="apellido?.errors?.['required']">Este campo es obligatorio.</small>
+        </div>
+      </div>
+
+      <!-- EMAIL -->
+      <div class="tm-field">
+        <label>Email</label>
+        <input type="email" formControlName="email" />
+
+        <div class="error" *ngIf="email?.touched && email?.invalid">
+          <small *ngIf="email?.errors?.['required']">El email es obligatorio.</small>
+
+          <small *ngIf="email?.errors?.['email']">El formato no es válido.</small>
+
+          <small *ngIf="emailRepetido">Este email ya está registrado.</small>
+        </div>
+      </div>
+
+      <!-- TELÉFONO -->
+      <div class="tm-field">
+        <label>Teléfono</label>
+        <input type="text" formControlName="telefono" />
+
+        <div class="error" *ngIf="telefono?.touched && telefono?.invalid">
+          <small *ngIf="telefono?.errors?.['required']">El teléfono es obligatorio.</small>
+          <small *ngIf="telefono?.errors?.['pattern']"
+            >Debe contener solo números (8 a 12 dígitos).</small
+          >
+        </div>
+      </div>
+
+      <div class="tm-field">
+        <label>Contraseña</label>
+        <div class="password-wrapper">
+          <input [type]="mostrarPass1 ? 'text' : 'password'" formControlName="password" />
+          <span class="password-toggle" (click)="mostrarPass1 = !mostrarPass1">
+            {{ mostrarPass1 ? '🙈' : '👁' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="error" *ngIf="password?.touched && password?.invalid">
+        <small *ngIf="password?.errors?.['required']">La contraseña es obligatoria.</small>
+        <small *ngIf="password?.errors?.['minlength']">Debe tener al menos 6 caracteres.</small>
+        <small *ngIf="password?.errors?.['maxlength']">Máximo 12 caracteres.</small>
+        <small *ngIf="password?.errors?.['pattern']">
+          Debe contener al menos una mayúscula, un número y un caracter especial.
+        </small>
+      </div>
+
+      <div class="tm-field">
+        <label>Repetir contraseña</label>
+        <div class="password-wrapper">
+          <input [type]="mostrarPass2 ? 'text' : 'password'" formControlName="password2" />
+          <span class="password-toggle" (click)="mostrarPass2 = !mostrarPass2">
+            {{ mostrarPass2 ? '🙈' : '👁' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- BOTÓN -->
+      <button
+        type="submit"
+        class="tm-btn"
+        [disabled]="registroForm.invalid || passwordsNoCoinciden"
+      >
+        Crear cuenta
+      </button>
+    </form>
+
+    <div class="tm-link-container">
+      <span class="tm-separator">¿Ya tienes cuenta?</span>
+      <a routerLink="/login" class="tm-link">Inicia sesión</a>
+    </div>
+  </div>
+</div>

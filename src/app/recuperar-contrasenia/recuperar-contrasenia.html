@@ -1,0 +1,35 @@
+<div class="tm-form">
+  <div class="tm-form-wrapper">
+    <h1>Recuperar Contraseña</h1>
+
+    <form [formGroup]="recuperarForm" (ngSubmit)="onSubmit()">
+      
+      <!-- EMAIL -->
+      <div class="tm-field">
+        <label>Correo registrado</label>
+        <input type="email" formControlName="email" />
+        <div class="error" *ngIf="email?.touched && email?.invalid">
+          <small *ngIf="email?.errors?.['required']">El email es obligatorio.</small>
+          <small *ngIf="email?.errors?.['email']">Formato no válido.</small>
+        </div>
+      </div>
+
+      <!-- NUEVA CONTRASEÑA -->
+      <div class="tm-field">
+        <label>Nueva contraseña</label>
+        <div class="password-wrapper">
+          <input [type]="mostrarRecPass ? 'text' : 'password'" formControlName="password" />
+          <span class="password-toggle" (click)="mostrarRecPass = !mostrarRecPass">
+            {{ mostrarRecPass ? '🙈' : '👁' }}
+          </span>
+        </div>
+      </div>
+
+      <button type="submit" class="tm-btn">Actualizar contraseña</button>
+    </form>
+
+    <div class="tm-link-container">
+      <a routerLink="/login" class="tm-link">Volver al login</a>
+    </div>
+  </div>
+</div>
