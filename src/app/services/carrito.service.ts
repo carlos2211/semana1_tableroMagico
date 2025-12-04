@@ -9,12 +9,18 @@ export class CarritoService {
 
   constructor() {}
 
+  private isBrowser(): boolean {
+    return typeof window !== 'undefined';
+  }
+
   getCarrito() {
+    if (!this.isBrowser()) return []; // SSR → no hay localStorage
     const data = localStorage.getItem(this.storageKey);
     return data ? JSON.parse(data) : [];
   }
 
   saveCarrito(items: any[]) {
+    if (!this.isBrowser()) return; // SSR → no guardar
     localStorage.setItem(this.storageKey, JSON.stringify(items));
   }
 
@@ -42,6 +48,7 @@ export class CarritoService {
   }
 
   obtenerCantidad(): number {
+    if (!this.isBrowser()) return 0; // SSR → 0
     return this.getCarrito().reduce((acc: number, item: any) => acc + item.cantidad, 0);
   }
 }

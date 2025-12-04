@@ -2,6 +2,12 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgFor } from '@angular/common';
 
+/**
+* @description
+* Componente de home de la aplicación.
+* Muestra las categorías de productos disponibles.
+*/
+
 @Component({
   selector: 'app-home',
   standalone: true,

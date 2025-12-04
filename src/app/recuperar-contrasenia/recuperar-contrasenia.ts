@@ -5,6 +5,13 @@ import { LocalStorageService } from '../services/local-storage.service';
 import { NgIf } from '@angular/common';
 import Swal from 'sweetalert2';
 
+/**
+* @description
+* Componente de recuperar contraseña de la aplicación.
+*  
+* Muestra un formulario para que los usuarios recuperen su contraseña.
+*/
+
 @Component({
   selector: 'app-recuperar-contrasenia',
   standalone: true,

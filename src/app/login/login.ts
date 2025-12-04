@@ -6,6 +6,13 @@ import { NgIf } from '@angular/common';
 import Swal from 'sweetalert2';
 import { Router } from '@angular/router';
 
+/**
+* @description
+* Componente de login de la aplicación.
+*  
+* Muestra un formulario para que los usuarios inicien sesión.
+*/
+
 @Component({
   selector: 'app-login',
   standalone: true,

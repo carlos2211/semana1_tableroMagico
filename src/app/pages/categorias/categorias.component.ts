@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgFor, NgIf } from '@angular/common';
 import { CarritoService } from '../../services/carrito.service';
 import Swal from 'sweetalert2';
-
-
+import { JsonService } from '../../services/json';
+import { combineLatest } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 interface Producto {
   id: number;
@@ -19,60 +20,57 @@ interface Producto {
   standalone: true,
   imports: [NgFor, NgIf],
   templateUrl: './categorias.component.html',
-  styleUrls: ['./categorias.component.scss']  
+  styleUrls: ['./categorias.component.scss']
 })
-
-
-
-export class CategoriasComponent {
+export class CategoriasComponent implements OnInit {
 
   slug = '';
   titulo = '';
   productosFiltrados: Producto[] = [];
+  productos: Producto[] = [];
 
-  productos: Producto[] = [
-    { id: 1, nombre: 'Catan', precio: 19990, categoria: 'estrategia', imagen: 'assets/img/catan.webp' },
-    { id: 2, nombre: 'Ajedrez Profesional', precio: 4980, categoria: 'estrategia', imagen: 'assets/img/ajedrez.webp' },
-    { id: 3, nombre: 'Risk', precio: 26990, categoria: 'estrategia', imagen: 'assets/img/risk.webp' },
-    { id: 4, nombre: 'Jenga Party', precio: 11990, categoria: 'familiares', imagen: 'assets/img/jengaparty.webp' },
-    { id: 5, nombre: 'Pictionary', precio: 19990, categoria: 'familiares', imagen: 'assets/img/pictionary.webp' },
-    { id: 6, nombre: 'Dixit', precio: 38990, categoria: 'familiares', imagen: 'assets/img/dixit.webp' },
-    { id: 7, nombre: 'Uno', precio: 8990, categoria: 'cartas', imagen: 'assets/img/uno.webp' },
-    { id: 8, nombre: 'Exploding kittens', precio: 14990, categoria: 'cartas', imagen: 'assets/img/explodingkittens.webp' },
-    { id: 9, nombre: 'Dobble', precio: 11990, categoria: 'cartas', imagen: 'assets/img/dobble.webp' }
-  ];
-
-
-  constructor(private route: ActivatedRoute, private carrito: CarritoService) {}
-
-  agregarAlCarrito(producto: any) {
-  this.carrito.agregarProducto(producto);
-
-  Swal.fire({
-    title: 'Producto agregado',
-    text: `${producto.nombre} se añadió al carrito.`,
-    icon: 'success',
-    timer: 1200,
-    showConfirmButton: false
-  });
-}
+  constructor(
+    private route: ActivatedRoute,
+    private carrito: CarritoService,
+    private jsonService: JsonService
+  ) {}
 
   ngOnInit() {
-  this.route.paramMap.subscribe(params => {
-    this.slug = params.get('slug') ?? '';
 
-    const titulos: any = {
-      estrategia: 'Juegos de Estrategia',
-      familiares: 'Juegos Familiares',
-      cartas: 'Juegos de Cartas'
-    };
-
-    this.titulo = titulos[this.slug] || 'Categoría';
-
-    this.productosFiltrados = this.productos.filter(
-      p => p.categoria === this.slug
+    const productos$ = this.jsonService.getProductos();
+    const slug$ = this.route.paramMap.pipe(
+      map(params => params.get('slug') ?? '')
     );
-  });
-}
+
+    combineLatest([productos$, slug$]).subscribe(([productos, slug]) => {
+
+      this.slug = slug;
+      this.productos = productos;
+
+      const titulos: any = {
+        estrategia: 'Juegos de Estrategia',
+        familiares: 'Juegos Familiares',
+        cartas: 'Juegos de Cartas'
+      };
+
+      this.titulo = titulos[slug] || 'Categoría';
+
+      this.productosFiltrados = productos.filter((p: Producto) => p.categoria === slug);
+
+    });
+
+  }
+
+  agregarAlCarrito(producto: Producto) {
+    this.carrito.agregarProducto(producto);
+
+    Swal.fire({
+      title: 'Producto agregado',
+      text: `${producto.nombre} se añadió al carrito.`,
+      icon: 'success',
+      timer: 1200,
+      showConfirmButton: false
+    });
+  }
 
 }

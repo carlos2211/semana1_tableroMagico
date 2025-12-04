@@ -4,6 +4,13 @@ import { NgIf } from '@angular/common';
 import { LocalStorageService } from '../../services/local-storage.service';
 import { CarritoService } from '../../services/carrito.service';
 
+/**
+* @description
+* Componente del navbar de la aplicación.
+*  
+* Muestra enlaces de navegación y el estado del carrito de compras.
+*/
+
 @Component({
   selector: 'app-navbar',
   standalone: true,

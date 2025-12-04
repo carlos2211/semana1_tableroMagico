@@ -5,6 +5,14 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { FooterComponent } from './components/footer/footer.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { LocalStorageService } from './services/local-storage.service';
+import { HttpClientModule } from '@angular/common/http';
+
+/**
+* @description
+* Componente principal de la aplicación.
+*  
+* Se encarga de inicializar datos y configurar la aplicación.
+*/
 
 @Component({
   selector: 'app-root',
@@ -15,7 +23,8 @@ import { LocalStorageService } from './services/local-storage.service';
     RouterLinkActive,
     NavbarComponent,
     FooterComponent,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    HttpClientModule
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss'

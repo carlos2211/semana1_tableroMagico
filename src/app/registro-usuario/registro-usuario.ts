@@ -5,6 +5,20 @@ import { LocalStorageService } from '../services/local-storage.service';
 import { NgClass, NgIf } from '@angular/common';
 import Swal from 'sweetalert2';
 
+/**
+* @description
+* Componente de registro de usuario de la aplicación.
+*  
+* Muestra un formulario para que los nuevos usuarios se registren.
+*/
+
+/**
+* @usageNotes
+* 1. Importar el componente en el módulo correspondiente.
+* 2. Incluir el selector `<app-registro-usuario></app-registro-usuario>` en la plantilla HTML donde se desee mostrar el formulario de registro.  
+* 3. Configurar el servicio `LocalStorageService` para almacenar y recuperar datos del usuario.
+*/
+
 @Component({
   selector: 'app-registro-usuario',
   standalone: true,
@@ -102,6 +116,13 @@ export class RegistroUsuarioComponent implements OnInit {
       return;
     }
 
+    /** 
+    * Se revisa si el email ya está registrado.
+    *
+    * @param {string} email - El email a verificar
+    * @returns {boolean} - true si el email ya existe, false en caso contrario
+    */
+
     // VALIDAR EMAIL REPETIDO
     if (this.emailExiste(this.email?.value)) {
       this.registroForm.get('email')?.setErrors({ emailRepetido: true });
@@ -133,6 +154,13 @@ export class RegistroUsuarioComponent implements OnInit {
     
     // Guardar el usuario
     usuarios.push(nuevoUsuario);
+
+    /** 
+    * Se revisa si guarda el usuario nuevo en LocalStorage.
+    *
+    * @param {string} nuevoUsuario - El objeto usuario a guardar 
+    * @returns {string} - devuelve el usuario guardado
+    */
 
     this.ls.save('usuariosRegistrados', usuarios);
 

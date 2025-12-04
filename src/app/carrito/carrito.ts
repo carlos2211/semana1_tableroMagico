@@ -2,6 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
 import { CarritoService } from '../services/carrito.service';
 
+/**
+* @description
+* Componente del carrito de compras.
+*  
+* Permite visualizar, eliminar productos y vaciar el carrito.
+*/
+
 @Component({
   selector: 'app-carrito',
   standalone: true,
