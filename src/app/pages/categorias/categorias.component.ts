@@ -4,7 +4,7 @@ import { NgFor, NgIf } from '@angular/common';
 import { CarritoService } from '../../services/carrito.service';
 import Swal from 'sweetalert2';
 import { JsonService } from '../../services/json';
-import { combineLatest } from 'rxjs';
+import { combineLatest, filter } from 'rxjs';
 import { map } from 'rxjs/operators';
 
 interface Producto {
@@ -37,15 +37,22 @@ export class CategoriasComponent implements OnInit {
 
   ngOnInit() {
 
-    const productos$ = this.jsonService.getProductos();
+    const productos$ = this.jsonService.getProductos().pipe(
+      filter((p) => !!p) // evita emitir null o undefined
+    );
+
     const slug$ = this.route.paramMap.pipe(
-      map(params => params.get('slug') ?? '')
+      map(params => (params.get('slug') ?? '').toLowerCase().trim()),
+      filter((slug) => slug.length > 0) // evita emitir slug vacío
     );
 
     combineLatest([productos$, slug$]).subscribe(([productos, slug]) => {
+      
+      console.log("Slug recibido:", slug);
+      console.log("Productos disponibles:", productos);
 
-      this.slug = slug;
       this.productos = productos;
+      this.slug = slug;
 
       const titulos: any = {
         estrategia: 'Juegos de Estrategia',
@@ -55,7 +62,11 @@ export class CategoriasComponent implements OnInit {
 
       this.titulo = titulos[slug] || 'Categoría';
 
-      this.productosFiltrados = productos.filter((p: Producto) => p.categoria === slug);
+      this.productosFiltrados = productos.filter(
+        (p: Producto) => p.categoria.toLowerCase() === slug
+      );
+
+      // console.log("Filtrados:", this.productosFiltrados);
 
     });
 
