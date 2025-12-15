@@ -1,0 +1,64 @@
+<div class="admin-container">
+  <h2>Administración de Productos</h2>
+
+  <!-- FORMULARIO -->
+  <form (ngSubmit)="modoEdicion ? guardarEdicion() : agregarProducto()">
+    <div>
+      <label>Nombre</label>
+      <input type="text" [(ngModel)]="producto.nombre" name="nombre" required />
+    </div>
+
+    <div>
+      <label>Precio</label>
+      <input type="number" [(ngModel)]="producto.precio" name="precio" required />
+    </div>
+    <div>
+      <label>Categoría</label>
+      <select [(ngModel)]="producto.categoria" name="categoria" required>
+        <option value="" disabled selected>Seleccione una categoría</option>
+        <option value="familiares">Familiares</option>
+        <option value="cartas">Cartas</option>
+        <option value="estrategia">Estrategia</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Imagen (URL)</label>
+      <input type="text" [(ngModel)]="producto.imagen" name="imagen" required />
+    </div>
+
+    <button class="btn-guardar" type="submit">
+      {{ modoEdicion ? 'Guardar Cambios' : 'Agregar Producto' }}
+    </button>
+
+    <button class="btn-limpiar" type="button" (click)="resetFormulario()">Limpiar</button>
+  </form>
+
+  <hr />
+
+  <!-- TABLA -->
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Categoría</th>
+        <th>Imagen</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of productos">
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.precio | currency : 'CLP' }}</td>
+        <td>{{ p.categoria }}</td>
+        <td><img [src]="p.imagen" width="60" /></td>
+        <td>
+          <button class="btn-editar" (click)="editar(p)">Editar</button>
+          <button class="btn-eliminar" (click)="eliminar(p.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

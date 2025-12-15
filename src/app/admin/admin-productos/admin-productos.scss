@@ -1,0 +1,85 @@
+.admin-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  input {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+}
+
+.btn-guardar {
+  background: #b82c2c;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-limpiar {
+  background: #444;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 25px;
+
+  th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  img {
+    border-radius: 6px;
+  }
+
+  button {
+    margin-right: 10px;
+  }
+
+  .btn-eliminar {
+    background: darkred;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+
+  .btn-editar{
+    background: rgb(219, 235, 6);
+    color: ffffff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+
+}
+
+select {
+padding: 8px;
+border-radius: 6px;
+border: 1px solid #ccc;
+background-color: white;
+cursor: pointer;
+
+}

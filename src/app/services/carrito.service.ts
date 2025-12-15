@@ -14,13 +14,13 @@ export class CarritoService {
   }
 
   getCarrito() {
-    if (!this.isBrowser()) return []; // SSR → no hay localStorage
+    if (!this.isBrowser()) return [];
     const data = localStorage.getItem(this.storageKey);
     return data ? JSON.parse(data) : [];
   }
 
   saveCarrito(items: any[]) {
-    if (!this.isBrowser()) return; // SSR → no guardar
+    if (!this.isBrowser()) return; 
     localStorage.setItem(this.storageKey, JSON.stringify(items));
   }
 
@@ -48,7 +48,7 @@ export class CarritoService {
   }
 
   obtenerCantidad(): number {
-    if (!this.isBrowser()) return 0; // SSR → 0
+    if (!this.isBrowser()) return 0; 
     return this.getCarrito().reduce((acc: number, item: any) => acc + item.cantidad, 0);
   }
 }

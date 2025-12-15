@@ -7,12 +7,11 @@ import { Observable } from 'rxjs';
 })
 export class JsonService {
   
-  private jsonUrl = 'assets/productos.json';
+  private jsonUrl = 'https://carlos2211.github.io/api-productos/productos.json';
 
   constructor(private http: HttpClient) {}
 
   getProductos(): Observable<any> {
     return this.http.get<any>(this.jsonUrl);
   }
-
 }

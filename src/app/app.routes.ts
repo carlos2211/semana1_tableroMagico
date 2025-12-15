@@ -9,6 +9,9 @@ import { AdminDashboardComponent } from './admin/admin-dashboard/admin-dashboard
 import { roleGuard } from './guards/role.guard';
 import { PerfilUsuarioComponent } from './perfil-usuario/perfil-usuario';
 import { CarritoComponent } from './carrito/carrito';
+import { AdminProductosComponent } from './admin/admin-productos/admin-productos';
+import { CompraExitosaComponent } from './pages/compra-exitosa/compra-exitosa';
+
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -18,6 +21,10 @@ export const routes: Routes = [
   { path: 'registro', component: RegistroUsuarioComponent },
   { path: 'perfil', component: PerfilUsuarioComponent }, 
   { path: 'carrito', component: CarritoComponent },
+  { path: 'admin-productos', component: AdminProductosComponent },
+  { path: 'compra-exitosa', component: CompraExitosaComponent },
+  
+
 
 
   {

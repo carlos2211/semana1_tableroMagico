@@ -42,7 +42,7 @@ export class App implements OnInit {
       nombre: 'Administrador',
       apellido: 'Sistema',
       email: 'admin@admin.com',
-      telefono: '00000000',
+      telefono: '967469984',
       password: 'Admin123!',
       role: 'admin'
     };
