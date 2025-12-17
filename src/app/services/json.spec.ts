@@ -1,13 +1,16 @@
 import { TestBed } from '@angular/core/testing';
+import { JsonService } from './json';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
-import { Json } from './json';
-
-describe('Json', () => {
-  let service: Json;
+describe('JsonService', () => {
+  let service: JsonService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(Json);
+    TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule]   // <- NECESARIO
+    });
+
+    service = TestBed.inject(JsonService);
   });
 
   it('should be created', () => {

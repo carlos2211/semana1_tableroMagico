@@ -2,6 +2,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RegistroUsuarioComponent } from './registro-usuario';
 import { LocalStorageService } from '../services/local-storage.service';
 
+import { ReactiveFormsModule } from '@angular/forms';
+import { RouterTestingModule } from '@angular/router/testing';
+
 describe('RegistroUsuarioComponent', () => {
   let component: RegistroUsuarioComponent;
   let fixture: ComponentFixture<RegistroUsuarioComponent>;
@@ -11,7 +14,11 @@ describe('RegistroUsuarioComponent', () => {
     const spy = jasmine.createSpyObj('LocalStorageService', ['get', 'save', 'clear']);
 
     await TestBed.configureTestingModule({
-      imports: [RegistroUsuarioComponent],
+      imports: [
+        RegistroUsuarioComponent,  // standalone
+        ReactiveFormsModule,       // NECESARIO para forms
+        RouterTestingModule        // NECESARIO para ActivatedRoute/RouterLink
+      ],
       providers: [
         { provide: LocalStorageService, useValue: spy }
       ]
@@ -42,9 +49,9 @@ describe('RegistroUsuarioComponent', () => {
     expect(component.registroForm.invalid).toBeTrue();
   });
 
-  // TEST 3 — Debe guardar usuario en LocalStorage
+  // TEST 3 — Debe guardar usuario en LocalStorage cuando es válido
   it('should save a user in localStorage when form is valid', () => {
-    localStorageSpy.get.and.returnValue([]); 
+    localStorageSpy.get.and.returnValue([]);
 
     component.registroForm.setValue({
       nombre: 'Carlos',

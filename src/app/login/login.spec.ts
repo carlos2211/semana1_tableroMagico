@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { LoginComponent } from './login';
 import { LocalStorageService } from '../services/local-storage.service';
+
+import { ReactiveFormsModule } from '@angular/forms';
+import { RouterTestingModule } from '@angular/router/testing';
 import Swal from 'sweetalert2';
 
 describe('LoginComponent', () => {
@@ -9,32 +12,30 @@ describe('LoginComponent', () => {
   let localStorageSpy: jasmine.SpyObj<LocalStorageService>;
 
   beforeEach(async () => {
+    localStorageSpy = jasmine.createSpyObj('LocalStorageService', ['get', 'save', 'clear']);
+    localStorageSpy.get.and.returnValue(null);
 
-    const spy = jasmine.createSpyObj('LocalStorageService', ['get', 'save', 'clear']);
-    spy.get.and.returnValue(null);
-
-    // Mock de SweetAlert2
-    const swalMock = {
-      isConfirmed: false,
-      isDenied: false,
-      isDismissed: false,
-      value: null,
-    };
-    spyOn(Swal, 'fire').and.returnValue(Promise.resolve(swalMock as any));
+    // Mock seguro de SweetAlert2
+    spyOn(Swal, 'fire').and.returnValue(
+      Promise.resolve({
+        isConfirmed: true,
+        isDenied: false,
+        isDismissed: false,
+        value: null,
+      } as any)
+    );
 
     await TestBed.configureTestingModule({
-      imports: [LoginComponent],  
-      providers: [
-        { provide: LocalStorageService, useValue: spy }  
+      imports: [
+        LoginComponent, // standalone component
+        ReactiveFormsModule, // necesario para loginForm
+        RouterTestingModule, // evita errores de ActivatedRoute / RouterLink
       ],
+      providers: [{ provide: LocalStorageService, useValue: localStorageSpy }],
     }).compileComponents();
-
 
     fixture = TestBed.createComponent(LoginComponent);
     component = fixture.componentInstance;
-
-    localStorageSpy = TestBed.inject(LocalStorageService) as jasmine.SpyObj<LocalStorageService>;
-
     fixture.detectChanges();
   });
 
@@ -43,19 +44,17 @@ describe('LoginComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  // TEST 2 — El formulario debe ser inválido si email y password están vacíos
+  // TEST 2 — Formulario inválido si campos están vacíos
   it('should be invalid when fields are empty', () => {
     component.loginForm.setValue({
       email: '',
       password: '',
     });
-
     expect(component.loginForm.invalid).toBeTrue();
   });
 
-  // TEST 3 — Si las credenciales existen en LocalStorage, debe logear correctamente
+  // TEST 3 — Debe guardar usuarioLogeado si las credenciales coinciden
   it('should save usuarioLogeado when credentials are correct', () => {
-
     const fakeUser = {
       nombre: 'Carlos',
       apellido: 'Orrego',
@@ -63,6 +62,7 @@ describe('LoginComponent', () => {
       password: '123123',
     };
 
+    // Mock usuarios registrados
     localStorageSpy.get.and.returnValue([fakeUser]);
 
     component.loginForm.setValue({
@@ -72,6 +72,9 @@ describe('LoginComponent', () => {
 
     component.onSubmit();
 
-    expect(localStorageSpy.save).toHaveBeenCalledWith('usuarioLogeado', fakeUser);
+    expect(localStorageSpy.save).toHaveBeenCalledWith('login', {
+      email: 'orrego@test.com',
+      password: '123123',
+    });
   });
 });

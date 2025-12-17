@@ -23,10 +23,8 @@ async cargarProductosInicial() {
   }
 
   try {
-    // Si NO existe localStorage → cargar desde GitHub Pages
     const productosRemotos = await fetch(this.remoteUrl).then(res => res.json());
 
-    // Guardar en LocalStorage
     localStorage.setItem(this.key, JSON.stringify(productosRemotos));
 
     return productosRemotos;

@@ -8,21 +8,24 @@ module.exports = function (config) {
       require('karma-chrome-launcher'),
       require('karma-jasmine-html-reporter'),
       require('karma-coverage'),
-      require('@angular-devkit/build-angular/plugins/karma')
+      require('@angular-devkit/build-angular/plugins/karma'),
     ],
     client: {
-      clearContext: false // mantiene los resultados visibles en navegador
+      clearContext: false, // mantiene los resultados visibles en navegador
     },
     jasmineHtmlReporter: {
       suppressAll: true, // limpia el reporter
     },
+    files: [{ pattern: 'src/test.ts', watched: false }],
+
+    preprocessors: {
+      'src/test.ts': ['@angular-devkit/build-angular'],
+    },
+
     coverageReporter: {
       dir: require('path').join(__dirname, './coverage'),
       subdir: '.',
-      reporters: [
-        { type: 'html' },
-        { type: 'text-summary' }
-      ]
+      reporters: [{ type: 'html' }, { type: 'text-summary' }],
     },
     reporters: ['progress', 'kjhtml'],
     port: 9876,
@@ -31,6 +34,6 @@ module.exports = function (config) {
     autoWatch: true,
     browsers: ['Chrome'],
     singleRun: false,
-    restartOnFileChange: true
+    restartOnFileChange: true,
   });
 };
